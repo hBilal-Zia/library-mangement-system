@@ -41,8 +41,21 @@ const signUp = async (req, res) => {
     })
 
     user.addGenre(genreId)
+    user.accessToken = generateAccessToken(user)
+    user.refreshToken = generateRefreshToken(user)
 
-    return res.status(200).send(apiSuccessResponse('User sign up successfull', user))
+    await User.update(
+            {
+                refresh_token: user.refreshToken
+            },
+            {
+                where: {
+                    id: user.id
+                }
+            }
+        )
+
+    return res.status(200).send(apiSuccessResponse('User sign up successfull', responseData(user)))
     } catch (error) {
         return res.status(500).send(apiFailedResponse('Somthing went wrong', {}, []))
     }
