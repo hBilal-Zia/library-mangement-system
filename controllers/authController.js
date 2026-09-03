@@ -153,5 +153,6 @@ const responseData = (data) => {
 
 module.exports = {
     signUp,
-    login
+    login,
+    responseData,
 }

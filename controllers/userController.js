@@ -3,6 +3,7 @@ const { apiSuccessResponse, apiFailedResponse } = require('../utils/responseTemp
 const { checkValidation } = require('../utils/validators')
 const { isGenreExists } = require('../utils/global')
 const { getSocketIO } = require('../socket')
+const { responseData } = require("./authController");
 
 const getMe = async (req, res) => {
     try {
@@ -39,7 +40,7 @@ const getMe = async (req, res) => {
         if (!me) {
             return res.status(400).send(apiFailedResponse('No User Found', {}, []))
         }
-        return res.status(200).send(apiSuccessResponse('User found', me))
+        return res.status(200).send(apiSuccessResponse('User found', responseData(me)))
     } catch (error) {
         console.log(error)
         return res.status(500).send(apiFailedResponse('Something went wrong', {}, []));
