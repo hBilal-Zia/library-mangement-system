@@ -40,7 +40,7 @@ const signUp = async (req, res) => {
         password: hashedPassword
     })
 
-    user.addGenre(genreId)
+    await user.addGenre(genreId)
     user.accessToken = generateAccessToken(user)
     user.refreshToken = generateRefreshToken(user)
 
@@ -55,8 +55,11 @@ const signUp = async (req, res) => {
             }
         )
 
+        user.Genres = [genre]
+
     return res.status(200).send(apiSuccessResponse('User sign up successfull', responseData(user)))
     } catch (error) {
+        console.log(error)
         return res.status(500).send(apiFailedResponse('Somthing went wrong', {}, []))
     }
 }
